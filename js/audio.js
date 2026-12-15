@@ -70,6 +70,10 @@ window.BakeryAudio = (function () {
       playTone(260 + Math.random() * 70, 0.09, 'sine', 0.07, 170);
       playTone(480 + Math.random() * 80, 0.06, 'triangle', 0.035, 560, 0.03);
     },
+    wrongTap() {
+      // Gentle muted bump when clicking an out-of-order number
+      playTone(190, 0.1, 'triangle', 0.055, 140);
+    },
     ovenDing(isPerfect) {
       if (isPerfect) {
         playTone(880, 0.28, 'sine', 0.08, null, 0);
@@ -97,6 +101,32 @@ window.BakeryAudio = (function () {
       playTone(320, 0.12, 'sawtooth', 0.045, 580, 0);
       playTone(540, 0.14, 'sawtooth', 0.04, 290, 0.11);
       playTone(360, 0.16, 'sawtooth', 0.04, 620, 0.23);
+    },
+    meowSanlai() {
+      // High-pitched sweet squeaky "夹子音" kitten meow for lively Sanlai!
+      playTone(980, 0.09, 'sine', 0.065, 1320, 0);
+      playTone(1340, 0.12, 'triangle', 0.055, 1080, 0.08);
+      playTone(1120, 0.09, 'sine', 0.045, 1420, 0.19);
+    },
+    purrYaoguo() {
+      // Warm affectionate purr for cuddly Yaoguo
+      playTone(250, 0.14, 'triangle', 0.06, 310, 0);
+      playTone(310, 0.16, 'sine', 0.05, 260, 0.12);
+    },
+    slapYaoguo() {
+      // Comedic cat-slap "啪!" when poked >3 times!
+      playTone(460, 0.05, 'sawtooth', 0.07, 130, 0);
+      playTone(220, 0.09, 'square', 0.055, 95, 0.04);
+    },
+    featherCatch() {
+      // Light sparkling chime when catching a falling bird feather
+      playTone(784, 0.08, 'sine', 0.065, 1175, 0);
+      playTone(1318.5, 0.11, 'triangle', 0.05, 1568, 0.05);
+    },
+    dayEndBell() {
+      // Warm bakery closing chime for daily receipt summary
+      const notes = [587.33, 739.99, 880, 1174.66];
+      notes.forEach((n, i) => playTone(n, 0.3, 'triangle', 0.055, null, i * 0.09));
     }
   };
 })();

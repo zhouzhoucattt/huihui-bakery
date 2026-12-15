@@ -324,18 +324,45 @@ window.BakeryScene = (function () {
     // Right: Cozy Bamboo-Leaf Cat Bed & Cushion (x: 334..456, y: 186..244)
     drawBambooCatBed(ctx, 336, 188);
 
-    // Unlockable Decorations
+    // Unlockable Pixel-Art Decorations
+    if (state.decor.includes('bread_banner')) {
+      drawBreadBanner(ctx, 6, 36);
+    }
     if (state.decor.includes('windchime')) {
       drawWindChime(ctx, 120, 34, tSec);
     }
     if (state.decor.includes('catnip_pots')) {
       drawCatnipPots(ctx, 236, 128, tSec);
     }
+    if (state.decor.includes('cat_can')) {
+      drawCatCan(ctx, 178, 146);
+    }
+    if (state.decor.includes('lucky_cat')) {
+      drawLuckyCat(ctx, 300, 134, tSec);
+    }
     if (state.decor.includes('tea_set')) {
       drawTeaSet(ctx, 304, 216, tSec);
     }
     if (state.decor.includes('cat_painting')) {
       drawCatPainting(ctx, 297, 56);
+    }
+    if (state.decor.includes('security_cam')) {
+      drawSecurityCam(ctx, 298, 30, tSec);
+    }
+    if (state.decor.includes('cabin_cat_bed')) {
+      drawCabinCatBed(ctx, 20, 212);
+    }
+    if (state.decor.includes('cat_fountain')) {
+      drawCatFountain(ctx, 274, 224, tSec);
+    }
+    if (state.decor.includes('cat_food_bowl')) {
+      drawCatFoodBowl(ctx, 308, 240);
+    }
+    if (state.decor.includes('feather_wand')) {
+      drawFeatherWand(ctx, 424, 174, tSec, Boolean(state.baoyuWandReady));
+    }
+    if (state.decor.includes('bamboo_cat_tree')) {
+      drawBambooCatTree(ctx, 444, 118, tSec);
     }
     if (state.decor.includes('fairy_lights')) {
       drawFairyLights(ctx, tSec, theme.lightGlow);
@@ -587,6 +614,151 @@ window.BakeryScene = (function () {
     }
   }
 
+  function drawLuckyCat(ctx, x, y, tSec) {
+    // Cute golden Maneki-neko on the display cabinet corner waving its paw!
+    const wave = Math.floor(tSec * 2.6) % 2;
+    drawPixelRect(ctx, x, y + 14, 16, 4, '#b83c3c'); // red cushion
+    drawPixelRect(ctx, x + 2, y + 4, 12, 11, '#f7d054'); // gold body
+    drawPixelRect(ctx, x + 3, y + 5, 10, 9, '#ffe382');
+    drawPixelRect(ctx, x + 3, y + 1, 3, 3, '#f7d054'); // left ear
+    drawPixelRect(ctx, x + 10, y + 1, 3, 3, '#f7d054'); // right ear
+    drawPixelRect(ctx, x + 4, y + 6, 2, 1, '#4a301c'); // left eye
+    drawPixelRect(ctx, x + 10, y + 6, 2, 1, '#4a301c'); // right eye
+    drawPixelRect(ctx, x + 5, y + 9, 6, 2, '#d94848'); // red collar
+    drawPixelRect(ctx, x + 7, y + 10, 2, 2, '#fff08a'); // bell
+    // Waving paw!
+    drawPixelRect(ctx, x + 12, y + (wave ? 4 : 6), 3, 5, '#ffe382');
+    drawPixelRect(ctx, x + 12, y + (wave ? 4 : 6), 3, 2, '#e89598');
+  }
+
+  function drawBreadBanner(ctx, x, y) {
+    // Hand-drawn wooden-framed bakery menu chalkboard on the left brick wall
+    drawPixelRect(ctx, x, y, 22, 34, '#6e492e');
+    drawPixelRect(ctx, x + 2, y + 2, 18, 30, '#364d3e');
+    // Mini chalk title & bread lines
+    drawPixelRect(ctx, x + 5, y + 5, 12, 2, '#f7e9c4');
+    drawPixelRect(ctx, x + 4, y + 10, 4, 3, '#f0b35e'); // tiny toast icon
+    drawPixelRect(ctx, x + 10, y + 11, 8, 1, '#e8f0e4');
+    drawPixelRect(ctx, x + 4, y + 16, 4, 3, '#e8903c'); // tiny croissant
+    drawPixelRect(ctx, x + 10, y + 17, 7, 1, '#e8f0e4');
+    drawPixelRect(ctx, x + 4, y + 22, 4, 3, '#9bd17b'); // tiny matcha bun
+    drawPixelRect(ctx, x + 10, y + 23, 8, 1, '#e8f0e4');
+    drawPixelRect(ctx, x + 6, y + 28, 10, 1, '#f5d27a');
+  }
+
+  function drawBambooCatTree(ctx, x, y, tSec) {
+    // 3-tier lush green bamboo cat tower against the right wall edge
+    drawPixelRect(ctx, x + 4, y + 56, 26, 6, '#5c8c4f'); // bamboo base
+    drawPixelRect(ctx, x + 6, y + 57, 22, 3, '#84bd6d');
+    // Segmented emerald bamboo main trunk
+    drawPixelRect(ctx, x + 13, y + 14, 6, 44, '#4e884b');
+    drawPixelRect(ctx, x + 14, y + 14, 2, 44, '#79b86c');
+    for (let ry = y + 20; ry < y + 56; ry += 10) {
+      drawPixelRect(ctx, x + 12, ry, 8, 2, '#cde3b2'); // bamboo joint rings
+    }
+    // Mid woven bamboo perch
+    drawPixelRect(ctx, x + 2, y + 36, 24, 5, '#598f51');
+    drawPixelRect(ctx, x + 4, y + 34, 20, 2, '#e4f3d4');
+    // Top bamboo perch + sprouting bamboo leaves
+    drawPixelRect(ctx, x + 6, y + 10, 24, 6, '#598f51');
+    drawPixelRect(ctx, x + 8, y + 8, 20, 2, '#e4f3d4');
+    drawPixelRect(ctx, x + 2, y + 7, 5, 2, '#629c59');
+    drawPixelRect(ctx, x + 4, y + 5, 4, 2, '#92cb7c');
+    // Swaying toy pom-pom
+    const sway = Math.round(Math.sin(tSec * 2.8) * 2);
+    drawPixelRect(ctx, x + 8, y + 16, 1, 7, '#5a3d28');
+    drawPixelRect(ctx, x + 7 + sway, y + 23, 4, 4, '#f28fa2');
+  }
+
+  function drawCabinCatBed(ctx, x, y) {
+    // Cozy pitched-roof wooden cabin cat house on the sunny floor!
+    drawPixelRect(ctx, x + 8, y, 24, 4, '#784c2e');
+    drawPixelRect(ctx, x + 4, y + 4, 32, 5, '#99643d');
+    drawPixelRect(ctx, x, y + 9, 40, 5, '#b57b4a'); // roof eaves
+    drawPixelRect(ctx, x + 4, y + 14, 32, 26, '#d9ab76'); // cabin walls
+    drawPixelRect(ctx, x + 6, y + 16, 28, 22, '#e8c493');
+    // Arched cat doorway + cozy green pillow inside
+    drawPixelRect(ctx, x + 12, y + 20, 16, 18, '#4a301f');
+    drawPixelRect(ctx, x + 14, y + 18, 12, 4, '#4a301f');
+    drawPixelRect(ctx, x + 14, y + 33, 12, 5, '#8ec27a');
+    drawPixelRect(ctx, x + 16, y + 34, 8, 3, '#c8e6b4');
+    // Tiny wood plank shadow & nameplate
+    drawPixelRect(ctx, x + 2, y + 38, 36, 3, '#8a5934');
+  }
+
+  function drawFeatherWand(ctx, x, y, tSec, isReady) {
+    // Wooden wand leaning beside Baoyu's bed tipped with a bobbing pixel bird/feather!
+    const bob = Math.round(Math.sin(tSec * (isReady ? 6.5 : 2.6)) * (isReady ? 3 : 1.5));
+    // Stand base
+    drawPixelRect(ctx, x + 8, y + 34, 10, 4, '#7d5232');
+    // Diagonal wooden stick
+    for (let i = 0; i < 14; i++) {
+      drawPixelRect(ctx, x + 12 - Math.floor(i * 0.5), y + 34 - i * 2, 2, 2, '#b87f4d');
+    }
+    // Thin string
+    drawPixelRect(ctx, x + 5, y + 8, 1, 9 + bob, '#5a3d28');
+    // Cute sky-blue & gold bird-feather tip!
+    const fy = y + 16 + bob;
+    drawPixelRect(ctx, x + 2, fy, 7, 5, '#59b5db');
+    drawPixelRect(ctx, x + 3, fy + 1, 4, 2, '#d8f4ff');
+    drawPixelRect(ctx, x + 8, fy + 1, 2, 2, '#f5c443'); // tiny beak / plume
+    drawPixelRect(ctx, x + 1, fy + 4, 3, 2, '#78c97e'); // tail feather
+    if (isReady) {
+      // Twinkling sparkle inviting the player to play the 30s feather mini-game!
+      const sp = Math.floor(tSec * 5) % 2;
+      drawPixelRect(ctx, x + 4, fy - 5 - sp, 2, 4, '#ffe57a');
+      drawPixelRect(ctx, x + 3, fy - 4 - sp, 4, 2, '#ffe57a');
+    }
+  }
+
+  function drawCatCan(ctx, x, y) {
+    // Stacked pixel gourmet cat-food tins on counter corner
+    drawPixelRect(ctx, x, y + 6, 12, 7, '#c74c52');
+    drawPixelRect(ctx, x + 1, y + 5, 10, 2, '#cfd6dc'); // metal lid
+    drawPixelRect(ctx, x + 3, y + 8, 6, 3, '#fff7e8'); // fish label
+    drawPixelRect(ctx, x + 4, y + 9, 4, 1, '#5ca3c9');
+    drawPixelRect(ctx, x + 10, y + 6, 10, 7, '#4f8db8');
+    drawPixelRect(ctx, x + 11, y + 5, 8, 2, '#cfd6dc');
+    drawPixelRect(ctx, x + 13, y + 8, 4, 3, '#fff7e8');
+  }
+
+  function drawCatFountain(ctx, x, y, tSec) {
+    // Cute ceramic automatic cat water fountain with gentle animated blue water stream
+    drawPixelRect(ctx, x, y + 9, 20, 10, '#6a5343');
+    drawPixelRect(ctx, x + 1, y + 10, 18, 8, '#fbf8f1');
+    drawPixelRect(ctx, x + 3, y + 11, 14, 3, '#7bc8e2'); // water basin
+    // Central fountain spout
+    drawPixelRect(ctx, x + 8, y + 3, 4, 8, '#e3e8ec');
+    const drip = Math.floor(tSec * 8) % 3;
+    drawPixelRect(ctx, x + 6, y + 4 + drip, 2, 4, '#9ce0f5');
+    drawPixelRect(ctx, x + 12, y + 5 + ((drip + 1) % 3), 2, 4, '#9ce0f5');
+    drawPixelRect(ctx, x + 9, y + 2, 2, 2, '#d9f6ff');
+  }
+
+  function drawCatFoodBowl(ctx, x, y) {
+    // Ceramic bowl heaped full with crunchy kibble
+    drawPixelRect(ctx, x + 3, y + 1, 12, 4, '#8f5a34'); // heaped kibble
+    drawPixelRect(ctx, x + 5, y, 8, 2, '#c48347');
+    drawPixelRect(ctx, x + 4, y + 2, 2, 1, '#e0a25e');
+    drawPixelRect(ctx, x + 10, y + 2, 2, 1, '#e0a25e');
+    drawPixelRect(ctx, x, y + 4, 18, 8, '#5a3d28'); // bowl rim
+    drawPixelRect(ctx, x + 1, y + 5, 16, 6, '#fffaf0');
+    drawPixelRect(ctx, x + 3, y + 7, 12, 3, '#72b5d6'); // blue stripe
+  }
+
+  function drawSecurityCam(ctx, x, y, tSec) {
+    // Wall-mounted pixel security camera with blinking indicator LED!
+    drawPixelRect(ctx, x + 8, y + 10, 6, 4, '#5e666e'); // mount bracket
+    drawPixelRect(ctx, x + 10, y + 7, 3, 4, '#7d8690');
+    drawPixelRect(ctx, x + 2, y + 2, 14, 8, '#4f575e'); // camera body outline
+    drawPixelRect(ctx, x + 3, y + 3, 12, 6, '#f4f6f8');
+    drawPixelRect(ctx, x + 2, y + 4, 3, 4, '#39414a'); // lens barrel
+    drawPixelRect(ctx, x + 3, y + 5, 2, 2, '#69b3d6'); // blue glass lens
+    // Blinking recording LED
+    const blinkOn = Math.floor(tSec * 2) % 2 === 0;
+    drawPixelRect(ctx, x + 12, y + 4, 2, 2, blinkOn ? '#e84c4c' : '#56b868');
+  }
+
   // Draw Huihui & Baoyu in the live scene!
   function drawCats(ctx, state, tSec) {
     const S = window.BakerySprites;
@@ -603,68 +775,84 @@ window.BakeryScene = (function () {
       if (Math.floor(tSec * 1.5) % 2 === 0) {
         drawTinyHeart(ctx, 398, 152 + Math.round(Math.sin(tSec * 3) * 3));
       }
-      return;
+    } else {
+      // 1. Huihui at the Kneading Counter (wearing her equipped head & body accessories!)
+      let huiPose = blinkCycle ? 'blink' : 'sit';
+      let huiX = 122;
+      let huiY = 104 + bob;
+      if (state.activeVisitor && state.activeVisitor.type === 'dasangmen' && state.activeVisitor.arguing) {
+        huiPose = 'angry';
+        huiY = 102 + Math.round(Math.sin(tSec * 14) * 1.2);
+      } else if (state.huihuiMood === 'happy') {
+        huiPose = 'happy';
+      } else if (state.huihuiMood === 'boba') {
+        huiPose = 'boba';
+      } else if (state.isBaking || Math.floor(tSec * 0.5) % 4 === 1) {
+        huiPose = Math.floor(tSec * 4) % 2 === 0 ? 'knead1' : 'knead2';
+        huiY = 114;
+      }
+      S.drawHuihui(ctx, huiX, huiY, 2, huiPose, {
+        headAcc: eqH.head || null,
+        bodyAcc: eqH.body || null
+      });
+
+      // 2. Baoyu loafing warmly in the sunlit bamboo cat bed (wearing his equipped head & body accessories!)
+      let baoPose = blinkCycle ? 'blink' : 'loaf';
+      if (state.baoyuMood === 'happy') baoPose = 'happy';
+      else if (state.baoyuMood === 'eat') baoPose = Math.floor(tSec * 5) % 2 === 0 ? 'eat1' : 'eat2';
+
+      S.drawBaoyu(ctx, 356, 174 + bob, 2, baoPose, {
+        headAcc: eqB.head || null,
+        bodyAcc: eqB.body || null
+      });
     }
 
-    // 1. Huihui at the Kneading Counter (wearing her equipped head & body accessories!)
-    let huiPose = blinkCycle ? 'blink' : 'sit';
-    let huiX = 122;
-    let huiY = 104 + bob;
-    if (state.activeVisitor && state.activeVisitor.type === 'dasangmen' && state.activeVisitor.arguing) {
-      huiPose = 'angry';
-      huiY = 102 + Math.round(Math.sin(tSec * 14) * 1.2);
-    } else if (state.huihuiMood === 'happy') {
-      huiPose = 'happy';
-    } else if (state.huihuiMood === 'boba') {
-      huiPose = 'boba';
-    } else if (state.isBaking || Math.floor(tSec * 0.5) % 4 === 1) {
-      huiPose = Math.floor(tSec * 4) % 2 === 0 ? 'knead1' : 'knead2';
-      huiY = 114;
-    }
-    S.drawHuihui(ctx, huiX, huiY, 2, huiPose, {
-      headAcc: eqH.head || null,
-      bodyAcc: eqH.body || null
-    });
-
-    // 2. Baoyu loafing warmly in the sunlit bamboo cat bed (wearing his equipped head & body accessories!)
-    let baoPose = blinkCycle ? 'blink' : 'loaf';
-    if (state.baoyuMood === 'happy') baoPose = 'happy';
-    else if (state.baoyuMood === 'eat') baoPose = Math.floor(tSec * 5) % 2 === 0 ? 'eat1' : 'eat2';
-
-    S.drawBaoyu(ctx, 356, 174 + bob, 2, baoPose, {
-      headAcc: eqB.head || null,
-      bodyAcc: eqB.body || null
-    });
-
-    // 3. Special In-Store Cats: Dasangmen (arguing/helping), Guazi (helper), or Head-Bonk Duo!
-    const dasangmenInside =
-      state.activeVisitor &&
-      state.activeVisitor.type === 'dasangmen' &&
-      (state.activeVisitor.arguing || state.activeVisitor.helping);
-
-    if (state.headbonkActive) {
+    // 3. Special In-Store Cats on the Indoor Floor Rug (大嗓门, 三来, 腰果, 瓜子, 贴贴彩蛋!)
+    const v = state.activeVisitor;
+    if (state.dasangmenTiegunCuddle) {
+      // Dasangmen x Tiegun indoor rug cuddle!
+      S.drawDasangmenTiegunCuddle(ctx, 146, 200, 2, tSec);
+    } else if (state.headbonkActive) {
       // Adorable Dasangmen x Guazi head-bonk right on the cozy matcha floor rug!
       S.drawDasangmenGuaziHeadbonk(ctx, 146, 200, 2, tSec);
     } else {
-      if (dasangmenInside) {
-        const dPose = state.activeVisitor.arguing
+      if (v && v.type === 'dasangmen') {
+        const dPose = v.arguing
           ? Math.floor(tSec * 8) % 2 === 0
             ? 'shout'
             : 'idle'
-          : 'happy';
-        const dx = state.activeVisitor.arguing ? 190 : 176;
-        const dy = state.activeVisitor.arguing ? 198 + Math.round(Math.sin(tSec * 16) * 1.5) : 200 + bob;
-        S.drawDasangmen(ctx, dx, dy, 2, dPose, true);
+          : v.helping
+            ? 'happy'
+            : 'idle';
+        const dx = v.arguing ? 186 : 166;
+        const dy = v.arguing ? 198 + Math.round(Math.sin(tSec * 16) * 1.5) : 200 + bob;
+        S.drawDasangmen(ctx, dx, dy, 2, dPose, Boolean(v.arguing));
 
-        if (state.activeVisitor.arguing) {
+        if (v.arguing) {
           // Comic 老吴猫 shouting lines & anger marks!
           drawAngerMark(ctx, 182, 110);
-          drawAngerMark(ctx, 200, 194);
+          drawAngerMark(ctx, 198, 194);
           ctx.fillStyle = '#e55c5c';
           const wave = Math.floor(tSec * 10) % 2;
-          ctx.fillRect(184 - wave * 2, 206, 5, 2);
-          ctx.fillRect(182 - wave * 2, 212, 6, 2);
+          ctx.fillRect(180 - wave * 2, 206, 5, 2);
+          ctx.fillRect(178 - wave * 2, 212, 6, 2);
+        } else if (!v.helping && v.wantedId) {
+          drawWantedBubble(ctx, v, dx + 48, dy - 4);
         }
+      } else if (v && v.type === 'sanlai') {
+        const sPose = Math.floor(tSec * 3.4) % 2 === 0 ? 'bounce' : 'idle';
+        const sHop = sPose === 'bounce' ? -2 : 0;
+        S.drawSanlai(ctx, 164, 198 + sHop, 2, sPose, false);
+        if (v.wantedId) drawWantedBubble(ctx, v, 214, 194);
+      } else if (v && v.type === 'yaoguo') {
+        const yPose = v.yaoguoSlapped ? 'slap' : v.yaoguoClicks > 0 ? 'happy' : 'idle';
+        S.drawYaoguo(ctx, 164, 198 + bob, 2, yPose, false);
+        if (v.wantedId) drawWantedBubble(ctx, v, 214, 194);
+      } else if (v && v.type === 'sanlai_yaoguo') {
+        const sPose = Math.floor(tSec * 2.2) % 3 === 0 ? 'bounce' : 'idle';
+        const yPose = v.yaoguoSlapped ? 'slap' : v.yaoguoClicks > 0 ? 'happy' : 'idle';
+        S.drawSanlaiYaoguoDuo(ctx, 138, 192 + bob, 2, yPose, sPose, false);
+        if (v.wantedId) drawWantedBubble(ctx, v, 238, 192);
       }
 
       if (state.guaziPresent) {
@@ -673,8 +861,23 @@ window.BakeryScene = (function () {
             ? 'knead1'
             : 'knead2'
           : 'happy';
-        S.drawGuazi(ctx, 114, 204 + bob, 2, gPose, false);
+        S.drawGuazi(ctx, 108, 204 + bob, 2, gPose, false);
       }
+    }
+  }
+
+  function drawWantedBubble(ctx, v, bx, by) {
+    const S = window.BakerySprites;
+    const isHighlight = Boolean(v.isDouble || v.yaoguoPaysAll);
+    drawPixelRect(ctx, bx, by, 28, 20, '#5a3d28');
+    drawPixelRect(ctx, bx + 1, by + 1, 26, 18, isHighlight ? '#fff7d6' : '#fffdf5');
+    drawPixelRect(ctx, bx - 2, by + 11, 3, 3, '#5a3d28');
+    drawPixelRect(ctx, bx - 1, by + 11, 2, 2, isHighlight ? '#fff7d6' : '#fffdf5');
+    if (v.wantedId) {
+      S.drawPastry(ctx, v.wantedId, bx + 2, by + 2, 1);
+      ctx.fillStyle = isHighlight ? '#c4581e' : '#4b3322';
+      ctx.font = 'bold 8px monospace';
+      ctx.fillText(`x${v.qty || 1}`, bx + 16, by + 14);
     }
   }
 
@@ -693,36 +896,27 @@ window.BakeryScene = (function () {
   function drawVisitorAtWindow(ctx, state, tSec) {
     const v = state.activeVisitor;
     if (!v) return;
-    // If Dasangmen is already inside the shop arguing/helping or head-bonking, don't duplicate outside
-    if (v.type === 'dasangmen' && (v.arguing || v.helping || state.headbonkActive)) return;
+    // All special cat-only customers (大嗓门, 三来, 腰果) appear indoors on the floor rug, NOT at the window!
+    // Only human college students and Tiegun with his human college girl appear at the window!
+    if (v.type !== 'student' && v.type !== 'tiegun') return;
 
     const S = window.BakerySprites;
     const bounce = Math.round(Math.sin(tSec * 2.4) * 1);
 
-    if (v.type === 'dasangmen') {
-      S.drawDasangmen(ctx, 344, 114 + bounce, 2, 'idle', false);
-    } else if (v.type === 'tiegun') {
-      // Classic Stardew Valley-style human girl (18x28 at s=2) + close-eyed snow-white Tiegun beside her!
+    if (v.type === 'tiegun') {
+      // Human college girl stands at the window; Tiegun is beside her unless cuddling Dasangmen on the indoor rug!
       S.drawStudent(ctx, v.companionId, 340, 102 + bounce, 2);
-      S.drawTiegun(ctx, 382, 110 + bounce, 2, false);
+      if (!state.dasangmenTiegunCuddle) {
+        S.drawTiegun(ctx, 382, 110 + bounce, 2, false);
+      }
     } else {
       // Classic Stardew Valley-style human 咪友 standing cleanly behind the wooden window sill!
       S.drawStudent(ctx, v.studentId, 356, 102 + bounce, 2);
     }
 
-    // Floating wanted-pastry thought bubble cleanly positioned next to the 咪友
-    const bx = v.type === 'dasangmen' ? 396 : v.type === 'tiegun' ? 404 : 398;
-    const by = v.type === 'dasangmen' ? 104 + bounce : 84 + bounce;
-    drawPixelRect(ctx, bx, by, 28, 20, '#5a3d28');
-    drawPixelRect(ctx, bx + 1, by + 1, 26, 18, v.isDouble ? '#fff7d6' : '#fffdf5');
-    drawPixelRect(ctx, bx - 2, by + 11, 3, 3, '#5a3d28');
-    drawPixelRect(ctx, bx - 1, by + 11, 2, 2, v.isDouble ? '#fff7d6' : '#fffdf5');
-    if (v.wantedId) {
-      S.drawPastry(ctx, v.wantedId, bx + 2, by + 2, 1);
-      ctx.fillStyle = v.isDouble ? '#c4581e' : '#4b3322';
-      ctx.font = 'bold 8px monospace';
-      ctx.fillText(`x${v.qty || 1}`, bx + 16, by + 14);
-    }
+    const bx = v.type === 'tiegun' ? 404 : 398;
+    const by = 84 + bounce;
+    drawWantedBubble(ctx, v, bx, by);
   }
 
   function drawTinyHeart(ctx, x, y) {
@@ -790,6 +984,7 @@ window.BakeryScene = (function () {
 
   // Click hit-testing in virtual 480x270 coordinates
   function hitTest(vx, vy, state) {
+    if (state.decor.includes('feather_wand') && vx >= 418 && vx <= 448 && vy >= 168 && vy <= 216) return 'feather_wand';
     if (state.mode === 'cuddle') {
       if (vx >= 336 && vx <= 448 && vy >= 156 && vy <= 238) return 'duo';
     } else {
@@ -799,11 +994,20 @@ window.BakeryScene = (function () {
     if (state.decor.includes('windchime') && vx >= 110 && vx <= 134 && vy >= 28 && vy <= 68) return 'windchime';
     if (vx >= 10 && vx <= 94 && vy >= 86 && vy <= 206) return 'oven';
     if (vx >= 214 && vx <= 322 && vy >= 150 && vy <= 216) return 'display';
+    if (state.dasangmenTiegunCuddle && vx >= 142 && vx <= 246 && vy >= 194 && vy <= 254) return 'dasangmen_tiegun';
     if (state.headbonkActive && vx >= 142 && vx <= 236 && vy >= 196 && vy <= 252) return 'headbonk';
-    if (state.activeVisitor && state.activeVisitor.type === 'dasangmen' && (state.activeVisitor.arguing || state.activeVisitor.helping)) {
-      if (vx >= 172 && vx <= 246 && vy >= 194 && vy <= 252) return 'dasangmen_inside';
+    const v = state.activeVisitor;
+    if (v && vy >= 190 && vy <= 256) {
+      if (v.type === 'dasangmen' && vx >= 158 && vx <= 246) return 'dasangmen_inside';
+      if (v.type === 'sanlai' && vx >= 156 && vx <= 228) return 'visitor_sanlai';
+      if (v.type === 'yaoguo' && vx >= 156 && vx <= 228) return 'visitor_yaoguo';
+      if (v.type === 'sanlai_yaoguo' && vx >= 134 && vx <= 246) {
+        return vx > 190 ? 'visitor_yaoguo' : 'visitor_sanlai';
+      }
     }
-    if (state.activeVisitor && vx >= 330 && vx <= 444 && vy >= 58 && vy <= 156) return 'visitor';
+    if (v && (v.type === 'student' || v.type === 'tiegun') && vx >= 330 && vx <= 444 && vy >= 58 && vy <= 156) {
+      return 'visitor';
+    }
     if (vx >= 98 && vx <= 444 && vy >= 28 && vy <= 146) return 'bamboo';
     return 'floor';
   }
