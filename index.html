@@ -26,15 +26,21 @@
         <button class="pixel-btn btn-small btn-nick" id="btnEditNickname" title="点击修改你的咪友昵称">
           🐾 咪友：<strong id="userNickDisplay">未登记</strong> ✎
         </button>
+        <div class="pill" title="当前营业天数与今日客流进度">
+          <span class="pill-icon">📅</span>
+          <span class="pill-label">第<strong id="dayNumber">1</strong>天</span>
+          <strong id="dayGuestProgress">0/3</strong>
+        </div>
         <div class="pill" title="小鱼干（招待咪友或烘焙获得）">
           <span class="pill-icon">🐟</span>
           <span class="pill-label">小鱼干</span>
           <strong id="leafCoins">30</strong>
         </div>
-        <div class="pill" title="回回与宝玉的治愈幸福度">
+        <div class="pill" title="回回与宝玉的治愈幸福度（随贴贴值升级，满级10级，每日客流上限10位）">
           <span class="pill-icon">💛</span>
-          <span class="pill-label">贴贴值</span>
+          <span class="pill-label">贴贴</span>
           <strong id="cozyPoints">18</strong>
+          <span class="level-tag" id="cozyLevelBadge">Lv.1</span>
         </div>
         <div class="pill" title="已出炉面包数">
           <span class="pill-icon">🥐</span>
@@ -60,6 +66,19 @@
           <!-- Floating Speech Bubbles Layer (positioned cleanly via JS) -->
           <div id="bubbleLayer" class="bubble-layer" aria-live="polite"></div>
 
+          <!-- Fireplace Baking Prompt Pill (clickable to open oven recipe modal!) -->
+          <button type="button" id="ovenPromptBadge" class="oven-prompt-badge" title="点击壁炉选择面包并开始烘焙">
+            🔥 点击壁炉进行烘焙
+          </button>
+
+          <!-- Baoyu Feather Wand Play Prompt (shown when Baoyu wants to play the 30s feather game!) -->
+          <button type="button" id="wandPlayBadge" class="wand-play-badge hidden" title="宝玉想玩逗猫棒啦！点击决定是否开始收集羽毛小游戏">
+            🪶 宝玉想玩逗猫棒！
+          </button>
+
+          <!-- Floating Cat Interaction Popover Menu (shown on clicking Huihui / Baoyu) -->
+          <div id="catActionMenu" class="cat-action-menu hidden" role="menu" aria-label="猫咪互动选项"></div>
+
           <!-- Interactive Baking Overlay (shown only during active baking) -->
           <div id="bakingOverlay" class="baking-overlay hidden">
             <div class="baking-card pixel-panel">
@@ -74,27 +93,32 @@
                 <button class="pixel-btn btn-small btn-ghost" id="btnCancelBake">稍后再烤</button>
               </div>
 
-              <!-- Guazi Random Helper Banner (20% chance during baking!) -->
+              <!-- Guazi Random Helper Banner -->
               <div id="guaziHelperBanner" class="guazi-banner hidden">
                 <canvas id="guaziHelperCanvas" width="52" height="48"></canvas>
                 <div>
-                  <strong>🐾 瓜子来帮忙啦！（20% 随机触发）</strong>
+                  <strong>🐾 瓜子来帮忙啦！（有概率随机触发）</strong>
                   <p id="guaziHelperText">小狸花瓜子钻进面包店一起揉面，这次会额外多做 2 个面包后离开~</p>
                 </div>
               </div>
 
-              <!-- Step 1: Kneading -->
+              <!-- Step 1: Kneading (4x4 sequential 1-16 over semi-transparent dough) -->
               <div id="stepKnead" class="bake-stage">
-                <div class="knead-stage-visual">
-                  <canvas id="kneadCatCanvas" width="128" height="96"></canvas>
-                  <button class="pixel-btn btn-warm knead-btn" id="btnKneadTap">
-                    🐾 帮回回踩奶揉面！
-                  </button>
+                <div class="knead-stage-visual knead-grid-layout">
+                  <div class="knead-cat-side">
+                    <canvas id="kneadCatCanvas" width="108" height="90"></canvas>
+                    <div class="knead-caption">🐾 帮助回回踩奶揉面包</div>
+                    <div class="knead-next-badge">下一个：<strong id="kneadNextNum">1</strong></div>
+                  </div>
+                  <div class="knead-grid-board">
+                    <canvas id="kneadDoughBg" class="knead-dough-bg" width="212" height="212" aria-hidden="true"></canvas>
+                    <div id="kneadGrid" class="knead-grid" role="group" aria-label="1到16顺序点击揉面方格"></div>
+                  </div>
                 </div>
                 <div class="pixel-progress-wrap">
                   <div class="pixel-progress-bar" id="kneadProgressBar"></div>
                 </div>
-                <div class="stage-hint" id="kneadHint">揉面进度 0% · 轻快连点让面团变得蓬松柔软~</div>
+                <div class="stage-hint" id="kneadHint">揉面进度 0/16 · 按 1→16 顺序依次点击数字，帮助回回踩奶揉面包~</div>
               </div>
 
               <!-- Step 2: Oven Timing -->
@@ -135,108 +159,45 @@
 
           <!-- Hint bar at bottom of canvas -->
           <div class="stage-tip-bar">
-            <span id="stageHintText">💡 提示：直接点击画面里的 <strong>回回</strong>、<strong>宝玉</strong>、<strong>窗外竹林</strong>、<strong>烤炉</strong> 或 <strong>展示柜</strong> 都能触发互动哦！</span>
-          </div>
-        </div>
-
-        <!-- Quick Action Dock under Canvas -->
-        <div class="action-dock pixel-panel">
-          <div class="dock-section">
-            <span class="dock-label">竹林时段</span>
-            <div class="btn-row" id="timeControls">
-              <button class="pixel-btn btn-small active" data-time="morning">🌿 清晨</button>
-              <button class="pixel-btn btn-small" data-time="afternoon">☀️ 午后</button>
-              <button class="pixel-btn btn-small" data-time="sunset">🍊 黄昏</button>
-              <button class="pixel-btn btn-small" data-time="rain">🌧️ 竹雨</button>
-            </div>
-          </div>
-
-          <div class="dock-divider"></div>
-
-          <div class="dock-section">
-            <span class="dock-label">猫咪互动</span>
-            <div class="btn-row">
-              <button class="pixel-btn btn-small btn-warm" id="btnPetHuihui">🐾 摸摸回回</button>
-              <button class="pixel-btn btn-small btn-orange" id="btnPetBaoyu">🍊 摸摸宝玉</button>
-              <button class="pixel-btn btn-small btn-cozy" id="btnCuddleMode">💞 贴贴打盹</button>
-              <button class="pixel-btn btn-small btn-accent" id="btnOpenWardrobe">🎀 换装衣橱</button>
-            </div>
+            <span id="stageHintText">💡 提示：<strong>点击壁炉进行烘焙</strong> · 点击 <strong>回回 / 宝玉</strong> 互动与换装 · 点击 <strong>窗外竹林</strong> 切换时段（当前：<strong id="timeStatusTag">🌿 清晨</strong>）</span>
           </div>
         </div>
       </section>
 
-      <!-- Right: Bakery Workbench Panel (Tabs: Bake / Display & Orders / Decor / Log) -->
+      <!-- Right: Bakery Workbench Panel (Tabs: Orders / Decor / Diary) -->
       <aside class="side-panel pixel-panel">
-        <nav class="tab-bar tab-bar-5" role="tablist">
-          <button class="tab-btn active" data-tab="bake" role="tab">🥖 烘焙</button>
-          <button class="tab-btn" data-tab="orders" role="tab">🛎️ 咪友</button>
-          <button class="tab-btn" data-tab="wardrobe" role="tab">🎀 装扮</button>
+        <nav class="tab-bar tab-bar-3" role="tablist">
+          <button class="tab-btn active" data-tab="orders" role="tab">🛎️ 咪友</button>
           <button class="tab-btn" data-tab="decor" role="tab">🌿 布置</button>
           <button class="tab-btn" data-tab="diary" role="tab">📖 日记</button>
         </nav>
 
-        <!-- Tab 1: Recipes & Baking -->
-        <div class="tab-pane active" id="tab-bake">
-          <div class="pane-intro">
-            <h2>今日手工菜单</h2>
-            <p>挑选一款灵感来自回回、宝玉与竹林的面包，和两只小猫一起现烤吧。</p>
-          </div>
-          <div class="recipe-list" id="recipeList"></div>
-        </div>
-
-        <!-- Tab 2: Display Shelf & Visitor Orders -->
-        <div class="tab-pane" id="tab-orders">
+        <!-- Tab 1: Display Shelf & Visitor Orders -->
+        <div class="tab-pane active" id="tab-orders">
           <div class="pane-intro">
             <h2>窗边咪友 &amp; 随机事件</h2>
-            <p>高校大学生咪友每次买 1–2 个面包；偶尔还会遇到大嗓门、铁棍和女生来访哦！</p>
+            <p>高校大学生咪友每次买 1–2 个面包；偶尔还会有神秘竹林邻里猫猫和朋友来访哦！</p>
           </div>
           <div class="visitor-card" id="visitorCard"></div>
           <h3 class="sub-heading">🥖 展示柜库存</h3>
           <div class="inventory-grid" id="inventoryGrid"></div>
         </div>
 
-        <!-- Tab 3: Cat Employee Wardrobe (回回 & 宝玉 20 款店员装饰) -->
-        <div class="tab-pane" id="tab-wardrobe">
-          <div class="pane-intro">
-            <h2>🎀 店员装扮衣橱</h2>
-            <p>用小鱼干为回回和宝玉选购头饰与服饰（共 20 款），买一次两只小猫都能自由混搭！</p>
-          </div>
-
-          <div class="wardrobe-target-bar">
-            <div class="wardrobe-cat-tabs" id="wardrobeCatTabs">
-              <button type="button" class="pixel-btn btn-small active" data-target="huihui">🐱 给回回装扮</button>
-              <button type="button" class="pixel-btn btn-small" data-target="baoyu">🍊 给宝玉装扮</button>
-            </div>
-            <div class="wardrobe-wearing-strip">
-              <span id="wardrobeWearingText">当前穿戴：无</span>
-              <button type="button" class="pixel-btn btn-xs btn-ghost" id="btnUnequipAll">卸下全部</button>
-            </div>
-          </div>
-
-          <div class="wardrobe-filter-row" id="wardrobeFilterRow">
-            <button type="button" class="pixel-btn btn-xs active" data-slot="all">全部 (20)</button>
-            <button type="button" class="pixel-btn btn-xs" data-slot="head">👑 头饰 (12)</button>
-            <button type="button" class="pixel-btn btn-xs" data-slot="body">🧣 服饰 (8)</button>
-            <button type="button" class="pixel-btn btn-xs" data-slot="owned">✓ 已拥有</button>
-          </div>
-
-          <div class="wardrobe-list" id="wardrobeList"></div>
-        </div>
-
-        <!-- Tab 4: Bakery Decorations -->
+        <!-- Tab 2: Bakery Decorations (with special buffs, 200-1000 小鱼干) -->
         <div class="tab-pane" id="tab-decor">
           <div class="pane-intro">
-            <h2>小店治愈装饰</h2>
-            <p>用小鱼干布置回回面包店，解锁的装饰会立刻出现在画面中。</p>
+            <h2>小店治愈装饰 &amp; 属性加成</h2>
+            <p>用小鱼干布置回回面包店，解锁后立刻出现在画面中，并永久生效特殊经营属性！</p>
           </div>
+          <div class="decor-buff-summary" id="decorBuffSummary"></div>
           <div class="decor-list" id="decorList"></div>
         </div>
 
-        <!-- Tab 4: Cozy Bakery Diary -->
+        <!-- Tab 3: Cozy Bakery Diary -->
         <div class="tab-pane" id="tab-diary">
           <div class="pane-intro">
             <h2>竹林烘焙日记</h2>
-            <p>记录回回与宝玉在面包店里的日常小事。</p>
+            <p>记录回回、宝玉与咪友们的日常对话和小店小事。</p>
           </div>
           <ul class="diary-list" id="diaryList"></ul>
         </div>
@@ -249,8 +210,7 @@
     <div class="modal-card pixel-panel">
       <div class="modal-header">
         <div>
-          <h2 id="modalTitle">🎨 回回 &amp; 宝玉 · 专属像素形象设计图鉴</h2>
-          <p>根据照片中的毛色分布、耳型、眼神与体态精准还原的 2D 像素形象，可切换动作并导出透明 PNG</p>
+          <h2 id="modalTitle">🎨 回回 &amp; 宝玉</h2>
         </div>
         <button class="pixel-btn btn-small" id="btnCloseModal">✕ 关闭</button>
       </div>
@@ -260,7 +220,7 @@
         <article class="char-profile-card">
           <div class="char-card-head huihui-accent">
             <div>
-              <h3>彩狸 · 回回 <span class="role-tag">傲娇店长 / 主厨</span></h3>
+              <h3>彩狸 · 回回 <span class="role-tag">鱼雷胖咪</span> <span class="role-tag">店长</span></h3>
               <p class="char-latin">Huihui · Tsundere Calico-Tabby Baker</p>
             </div>
             <button class="pixel-btn btn-small" data-export="huihui">⬇ 导出像素PNG</button>
@@ -278,15 +238,7 @@
               </div>
             </div>
             <div class="char-traits">
-              <h4>✨ 照片特征还原点</h4>
-              <ul>
-                <li><strong>标志右耳剪耳：</strong>正面左侧耳朵为平角剪耳，左耳尖立</li>
-                <li><strong>一半橘一半狸花脸：</strong>脸部简化为干净分明的左橘右狸拼色，减少多余杂色，辨识度更高</li>
-                <li><strong>浅绿大眼 + 粉鼻：</strong>橄榄浅绿眼眸（激动时放大成波霸黑瞳），粉红鼻头与下巴小黑点</li>
-                <li><strong>白围脖 + 黑项链：</strong>胸前雪白三角围脖下方有一圈醒目深色横纹</li>
-                <li><strong>圆润梨形体态：</strong>坐姿圆滚滚，四只雪白小袜子 + 后腿暖橘拼色块 + 黑尖蓬松环纹尾</li>
-              </ul>
-              <h4>🎨 像素专属色卡</h4>
+              <h4>💛 回回记忆点</h4>
               <div class="palette-row" id="paletteHuihui"></div>
             </div>
           </div>
@@ -296,7 +248,7 @@
         <article class="char-profile-card">
           <div class="char-card-head baoyu-accent">
             <div>
-              <h3>橘猫 · 宝玉 <span class="role-tag">副店长 / 首席试吃官</span></h3>
+              <h3>橘猫 · 宝玉 <span class="role-tag">揣手手爱好咪</span> <span class="role-tag">副店长</span></h3>
               <p class="char-latin">Baoyu · Ginger Tabby Sous-Chef</p>
             </div>
             <button class="pixel-btn btn-small" data-export="baoyu">⬇ 导出像素PNG</button>
@@ -314,15 +266,7 @@
               </div>
             </div>
             <div class="char-traits">
-              <h4>✨ 照片特征还原点</h4>
-              <ul>
-                <li><strong>温暖大块头橘狸：</strong>体格比回回更修长厚实，通身蜜橘色配深橘虎斑条纹</li>
-                <li><strong>温柔微眯琥珀眼：</strong>标志性的半眯琥珀金黄眼眸，带着憨厚治愈的温柔神情</li>
-                <li><strong>小巧奶油嘴套：</strong>下巴与嘴周仅点缀少量柔和奶油白绒毛，整体以温润蜜橘虎斑为主</li>
-                <li><strong>纯橘毛绒爪爪：</strong>无白袜子的纯正金橘山竹爪，前肢有细腻环纹</li>
-                <li><strong>最佳暖炉贴贴搭子：</strong>常安静趴卧让回回把两只白手套搭在自己背上打盹</li>
-              </ul>
-              <h4>🎨 像素专属色卡</h4>
+              <h4>💛 宝玉记忆点</h4>
               <div class="palette-row" id="paletteBaoyu"></div>
             </div>
           </div>
@@ -333,32 +277,183 @@
       <div class="duo-showcase">
         <canvas id="sheetDuoCanvas" width="220" height="110"></canvas>
         <div class="duo-text">
-          <h4>💞 经典双猫名场面：竹林「回回搭爪贴贴宝玉」</h4>
-          <p>还原两只在竹林里紧紧相依的照片——回回把两只软乎乎的白手套搭在宝玉温暖的大橘背上，在店里点击「贴贴打盹」也能随时触发哦！</p>
+          <h4>💞 经典双猫名场面</h4>
         </div>
         <button class="pixel-btn btn-cozy" data-export="duo">⬇ 导出双猫贴贴PNG</button>
       </div>
 
-      <!-- Neighborhood Cats Showcase: 大嗓门 · 铁棍 · 瓜子 -->
+      <!-- Neighborhood Cats Showcase (Locked silhouettes until encountered!) -->
       <div class="neighbors-section">
-        <h3 class="neighbors-title">🌿 竹林邻里猫猫图鉴（大嗓门 · 铁棍 · 瓜子）</h3>
-        <div class="neighbors-grid">
-          <div class="neighbor-card">
+        <h3 class="neighbors-title" id="neighborsTitle">🌿 竹林邻里猫猫图鉴（？？？ · ？？？ · ？？？ · ？？？ · ？？？）</h3>
+        <div class="neighbors-grid neighbors-grid-5">
+          <div class="neighbor-card locked" id="neighborCardDasangmen">
             <canvas id="sheetDasangmen" width="104" height="96"></canvas>
-            <h4>大嗓门 <span class="role-tag">老吴猫气场</span></h4>
-            <p>深灰黑狸花 + 纯白胸毛 + 鼻头小白点。50% 概率和回回吵起来，宝玉劝架成功帮忙烤 2–5 个面包，失败则会白拿 3 个面包！</p>
+            <h4 id="neighborTitleDasangmen">？？？ <span class="role-tag">？？？</span></h4>
+            <p id="neighborDescDasangmen">？？？？？？？？？？？？</p>
           </div>
-          <div class="neighbor-card">
+          <div class="neighbor-card locked" id="neighborCardTiegun">
             <canvas id="sheetTiegun" width="104" height="96"></canvas>
-            <h4>铁棍 <span class="role-tag">自带人类女生</span></h4>
-            <p>雪白小猫配额头不对称小橘刘海、粉鼻头与蓬松大橘尾。每次带一位人类女生来买单，30% 概率触发双倍购买！</p>
+            <h4 id="neighborTitleTiegun">？？？ <span class="role-tag">？？？</span></h4>
+            <p id="neighborDescTiegun">？？？？？？？？？？？？</p>
           </div>
-          <div class="neighbor-card">
+          <div class="neighbor-card locked" id="neighborCardGuazi">
             <canvas id="sheetGuazi" width="104" height="96"></canvas>
-            <h4>瓜子 <span class="role-tag">20% 烘焙帮手</span></h4>
-            <p>大尖耳琥珀眼的小巧经典漩涡狸花。不算来买面包的咪友，烘焙小游戏 20% 概率帮忙多烤 2 个面包；与大嗓门同场会触发头碰头贴贴！</p>
+            <h4 id="neighborTitleGuazi">？？？ <span class="role-tag">？？？</span></h4>
+            <p id="neighborDescGuazi">？？？？？？？？？？？？</p>
+          </div>
+          <div class="neighbor-card locked" id="neighborCardSanlai">
+            <canvas id="sheetSanlai" width="104" height="96"></canvas>
+            <h4 id="neighborTitleSanlai">？？？ <span class="role-tag">？？？</span></h4>
+            <p id="neighborDescSanlai">？？？？？？？？？？？？</p>
+          </div>
+          <div class="neighbor-card locked" id="neighborCardYaoguo">
+            <canvas id="sheetYaoguo" width="104" height="96"></canvas>
+            <h4 id="neighborTitleYaoguo">？？？ <span class="role-tag">？？？</span></h4>
+            <p id="neighborDescYaoguo">？？？？？？？？？？？？</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fireplace Oven Recipe Modal (triggered by clicking the brick oven!) -->
+  <div id="ovenRecipeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ovenModalTitle">
+    <div class="oven-modal-card pixel-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="ovenModalTitle">🔥 壁炉烘焙菜单 · 今日手工现烤</h2>
+          <p>挑选一款灵感来自回回、宝玉与竹林的面包，点击「现烤」和猫猫们一起揉面出炉吧！</p>
+        </div>
+        <button type="button" class="pixel-btn btn-small" id="btnCloseOvenModal">✕ 关闭</button>
+      </div>
+      <div class="oven-buff-strip" id="ovenBuffStrip"></div>
+      <div class="recipe-list oven-recipe-grid" id="recipeList"></div>
+    </div>
+  </div>
+
+  <!-- Cat Wardrobe Modal (triggered from clicking Huihui / Baoyu -> 给回回/宝玉换装) -->
+  <div id="wardrobeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wardrobeModalTitle">
+    <div class="wardrobe-modal-card pixel-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="wardrobeModalTitle">🎀 给回回换装 · 店员衣橱</h2>
+          <p>用小鱼干选购头饰与服饰（共 20 款），买一次回回和宝玉都能自由混搭！</p>
+        </div>
+        <div class="wardrobe-modal-head-right">
+          <span class="pill"><span>🐟</span><strong id="wardrobeCoins">30</strong></span>
+          <button type="button" class="pixel-btn btn-small" id="btnCloseWardrobeModal">✕ 关闭</button>
+        </div>
+      </div>
+
+      <div class="wardrobe-preview-row">
+        <div class="wardrobe-preview-stage">
+          <canvas id="wardrobePreviewCanvas" width="144" height="112"></canvas>
+        </div>
+        <div class="wardrobe-target-bar">
+          <div class="wardrobe-cat-tabs" id="wardrobeCatTabs">
+            <button type="button" class="pixel-btn btn-small active" data-target="huihui">🐱 给回回换装</button>
+            <button type="button" class="pixel-btn btn-small" data-target="baoyu">🍊 给宝玉换装</button>
+          </div>
+          <div class="wardrobe-wearing-strip">
+            <span id="wardrobeWearingText">当前穿戴：素颜营业中</span>
+            <button type="button" class="pixel-btn btn-xs btn-ghost" id="btnUnequipAll">卸下全部</button>
+          </div>
+          <div class="wardrobe-filter-row" id="wardrobeFilterRow">
+            <button type="button" class="pixel-btn btn-xs active" data-slot="all">全部 (20)</button>
+            <button type="button" class="pixel-btn btn-xs" data-slot="head">👑 头饰 (12)</button>
+            <button type="button" class="pixel-btn btn-xs" data-slot="body">🧣 服饰 (8)</button>
+            <button type="button" class="pixel-btn btn-xs" data-slot="owned">✓ 已拥有</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wardrobe-list wardrobe-modal-grid" id="wardrobeList"></div>
+    </div>
+  </div>
+
+  <!-- Baoyu Feather-Wand Mini-Game Confirmation Modal -->
+  <div id="featherConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="featherConfirmTitle">
+    <div class="nick-modal-card pixel-panel">
+      <div class="nick-cats-preview">
+        <canvas id="featherConfirmCanvas" width="150" height="84"></canvas>
+      </div>
+      <h2 id="featherConfirmTitle">🪶 宝玉想玩小鸟羽毛逗猫棒啦！</h2>
+      <p class="nick-baoyu-line">宝玉（扑棱着小爪子）：“呼噜呼噜~屏幕里会随机飘出小鸟羽毛，30 秒内点击收集羽毛就能赢小鱼干奖励（最高 30 个），现在开始玩吗？”</p>
+      <div class="nick-actions">
+        <button type="button" class="pixel-btn btn-primary" id="btnStartFeatherGame">✨ 确定开始（30秒）</button>
+        <button type="button" class="pixel-btn btn-ghost" id="btnDeclineFeatherGame">暂不开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30-Second Bird Feather Collection Mini-Game Modal -->
+  <div id="featherGameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="featherGameTitle">
+    <div class="feather-modal-card pixel-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="featherGameTitle">🪶 帮宝玉收集小鸟羽毛！</h2>
+          <p>快速点击屏幕中随机出现的小鸟羽毛，收集越多小鱼干奖励越丰厚（上限 30 小鱼干）</p>
+        </div>
+        <div class="feather-hud">
+          <span class="pill">⏱️ <strong id="featherTimer">30</strong>s</span>
+          <span class="pill">🪶 <strong id="featherScore">0</strong></span>
+        </div>
+      </div>
+
+      <div id="featherArena" class="feather-arena">
+        <div class="feather-baoyu-footer">
+          <canvas id="featherBaoyuCanvas" width="120" height="78"></canvas>
+          <span id="featherLiveTip">宝玉正睁大琥珀眼盯着空中的羽毛，快点抓呀！</span>
+        </div>
+      </div>
+
+      <div id="featherResultBox" class="feather-result-box hidden">
+        <h3 id="featherResultHeadline">🎉 时间到！共收集 0 根小鸟羽毛</h3>
+        <p id="featherResultDesc">宝玉呼噜呼噜地把羽毛收进小窝里啦~</p>
+        <button type="button" class="pixel-btn btn-primary" id="btnCloseFeatherResult">🐟 收下小鱼干，继续营业</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Business Bill Summary Modal -->
+  <div id="daySummaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="daySummaryTitle">
+    <div class="bill-modal-card pixel-panel">
+      <div class="bill-header">
+        <div>
+          <h2 id="daySummaryTitle">🧾 第 1 天 · 每日营业账单总结</h2>
+          <p id="daySummarySub">今日所有客人已招待完毕，来看看小店的暖心收获吧！</p>
+        </div>
+        <span class="level-tag level-tag-lg" id="billCozyLevel">贴贴 Lv.1 / 10</span>
+      </div>
+
+      <div class="bill-stats-grid">
+        <div class="bill-stat-box">
+          <span class="bill-stat-label">💰 今日营业收入</span>
+          <strong class="bill-stat-value" id="billTodayRev">+0 🐟</strong>
+        </div>
+        <div class="bill-stat-box">
+          <span class="bill-stat-label">🏦 目前总营业额</span>
+          <strong class="bill-stat-value" id="billTotalRev">0 🐟</strong>
+        </div>
+        <div class="bill-stat-box">
+          <span class="bill-stat-label">💛 贴贴值增加</span>
+          <strong class="bill-stat-value" id="billCozyGain">+0</strong>
+        </div>
+        <div class="bill-stat-box">
+          <span class="bill-stat-label">🐾 接待客人数量</span>
+          <strong class="bill-stat-value" id="billGuestCount">0 位</strong>
+        </div>
+      </div>
+
+      <div class="bill-events-box">
+        <h4>✨ 今日特殊客人 &amp; 特殊事件记录</h4>
+        <ul id="billEventsList" class="bill-events-list"></ul>
+      </div>
+
+      <div class="bill-actions">
+        <button type="button" class="pixel-btn btn-primary btn-next-day" id="btnStartNextDay">
+          🌅 选择下一天（进入第 2 天）
+        </button>
       </div>
     </div>
   </div>

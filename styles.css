@@ -159,6 +159,25 @@ canvas {
   color: var(--ink-dark);
 }
 
+.level-tag {
+  font-family: "Silkscreen", "Noto Sans SC", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #fff0c2;
+  border: 1.5px solid #d49635;
+  color: #7c450d;
+}
+
+.level-tag-lg {
+  font-family: "Noto Sans SC", "Consolas", "Microsoft YaHei", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Pixel Buttons */
 .pixel-btn {
   font-family: inherit;
@@ -312,6 +331,107 @@ canvas {
   inset: 10px 10px 40px 10px;
   pointer-events: none;
   overflow: hidden;
+  z-index: 6;
+}
+
+/* Fireplace Baking Prompt Pill */
+.oven-prompt-badge {
+  position: absolute;
+  left: 3.4%;
+  top: 23.5%;
+  z-index: 8;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5b2c0c;
+  background: rgba(255, 246, 224, 0.94);
+  border: 2px solid #9e5a24;
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(110, 62, 26, 0.55);
+  animation: ovenHintBob 2.2s ease-in-out infinite;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.oven-prompt-badge:hover {
+  background: #ffe3b0;
+  transform: scale(1.04);
+}
+
+.wand-play-badge {
+  position: absolute;
+  right: 4%;
+  bottom: 14%;
+  z-index: 9;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #214e66;
+  background: rgba(232, 248, 255, 0.96);
+  border: 2px solid #4c8fb0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(54, 108, 136, 0.55);
+  animation: ovenHintBob 1.7s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.wand-play-badge:hover {
+  background: #d0f0ff;
+}
+
+@keyframes ovenHintBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Floating Cat Action Menu (3 options on clicking Huihui / Baoyu) */
+.cat-action-menu {
+  position: absolute;
+  z-index: 12;
+  min-width: 146px;
+  padding: 7px;
+  background: rgba(255, 253, 246, 0.98);
+  border: 2.5px solid var(--border-wood);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 rgba(78, 57, 40, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translate(-50%, -100%);
+  animation: bubblePop 0.16s ease-out;
+}
+
+.cat-action-menu::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--border-wood);
+}
+
+.cat-action-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: center;
+  padding-bottom: 3px;
+  border-bottom: 1.5px dashed var(--border-soft);
+}
+
+.cat-action-menu .pixel-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 6px 10px;
+  font-size: 0.78rem;
 }
 
 .speech-bubble {
@@ -436,8 +556,10 @@ canvas {
 
 .baking-card {
   width: 100%;
-  max-width: 470px;
-  padding: 14px 16px;
+  max-width: 500px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 12px 14px;
   background: #fffdf7;
 }
 
@@ -446,9 +568,9 @@ canvas {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 2px dashed var(--border-soft);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .baking-recipe-info {
@@ -489,6 +611,128 @@ canvas {
 .knead-btn {
   padding: 12px 16px;
   font-size: 0.92rem;
+}
+
+.knead-grid-layout {
+  gap: 14px;
+  padding: 10px 12px;
+}
+
+.knead-cat-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 124px;
+}
+
+.knead-caption {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #5b3110;
+  background: #fce3b8;
+  border: 2px solid #9e5a24;
+  border-radius: 6px;
+  padding: 3px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.knead-next-badge {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  background: #fffdf8;
+  border: 2px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 2px 9px;
+}
+
+.knead-next-badge strong {
+  font-family: "Silkscreen", "Noto Sans SC", monospace;
+  font-size: 0.9rem;
+  color: var(--bamboo-deep);
+}
+
+.knead-grid-board {
+  position: relative;
+  width: 212px;
+  height: 212px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 2.5px solid var(--border-wood);
+  background: #f5e6cc;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(110, 82, 60, 0.14);
+}
+
+.knead-dough-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.knead-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+}
+
+.knead-cell {
+  font-family: "Silkscreen", "Noto Sans SC", monospace;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  background: rgba(255, 251, 241, 0.72);
+  border: 2px solid rgba(110, 82, 60, 0.78);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(110, 82, 60, 0.55);
+  transition: transform 0.08s ease, background 0.12s ease, opacity 0.15s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.knead-cell:hover:not(:disabled) {
+  background: rgba(255, 240, 206, 0.88);
+  transform: translateY(-1px);
+}
+
+.knead-cell:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.knead-cell.done {
+  background: rgba(166, 207, 140, 0.42);
+  border-color: rgba(61, 107, 71, 0.45);
+  color: rgba(45, 86, 54, 0.65);
+  box-shadow: none;
+  cursor: default;
+  transform: scale(0.95);
+}
+
+.knead-cell.wrong {
+  background: rgba(246, 178, 178, 0.85);
+  border-color: #b84444;
+  color: #7d1f1f;
+  animation: kneadShake 0.24s ease;
+}
+
+@keyframes kneadShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
 }
 
 .pixel-progress-wrap {
@@ -611,6 +855,122 @@ canvas {
 
 .tab-bar-5 {
   grid-template-columns: repeat(5, 1fr);
+}
+
+.tab-bar-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tab-bar-3 .tab-btn {
+  font-size: 0.84rem;
+  padding: 11px 4px;
+}
+
+.decor-buff-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.buff-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #eaf6e2;
+  border: 1.5px solid var(--bamboo-mid);
+  color: var(--bamboo-deep);
+}
+
+.decor-perk {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #fff3da;
+  border: 1px solid #dfb065;
+  color: #7c4610;
+}
+
+/* Fireplace Oven Recipe Modal & Cat Wardrobe Modal */
+.oven-modal-card,
+.wardrobe-modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  background: var(--bg-cream);
+}
+
+.oven-buff-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.oven-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.price-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff0cc;
+  color: #8c4c12;
+  border: 1px solid #deb05b;
+}
+
+.wardrobe-modal-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.wardrobe-preview-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wardrobe-preview-stage {
+  width: 156px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 2px dashed var(--border-soft);
+  background:
+    repeating-conic-gradient(#f4efe4 0% 25%, #fbf8f0 0% 50%)
+    50% / 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.wardrobe-preview-row .wardrobe-target-bar {
+  flex: 1;
+  margin-bottom: 0;
+  justify-content: space-between;
+}
+
+.wardrobe-preview-row .wardrobe-filter-row {
+  margin-bottom: 0;
+}
+
+.wardrobe-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .tab-btn {
@@ -832,6 +1192,21 @@ canvas {
   border-bottom: 1px solid var(--border-soft);
   font-size: 0.78rem;
   line-height: 1.45;
+}
+
+.diary-entry.diary-dialogue {
+  background: #fffcf5;
+  border-left-color: #d99346;
+}
+
+.diary-entry.diary-dialogue.tone-huihui {
+  background: #f8fcf5;
+  border-left-color: #63965e;
+}
+
+.diary-entry.diary-dialogue.tone-baoyu {
+  background: #fffaf0;
+  border-left-color: #e28d3b;
 }
 
 .diary-time {
@@ -1582,6 +1957,217 @@ canvas {
   gap: 10px;
 }
 
+.neighbors-grid-5 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Feather Mini-Game Modal */
+.feather-modal-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 16px 18px;
+  background: var(--bg-cream);
+}
+
+.feather-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.feather-arena {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 10px;
+  border: 3px solid var(--border-wood);
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 250, 224, 0.7) 0, transparent 36%),
+    linear-gradient(180deg, #d7eff7 0%, #e7f5e1 72%, #d8c196 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.feather-target {
+  position: absolute;
+  width: 48px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: featherFloat 1.4s ease-in-out infinite;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+}
+
+.feather-target:hover {
+  transform: scale(1.16);
+}
+
+.feather-target.caught {
+  transform: scale(1.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes featherFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(6deg); }
+}
+
+.feather-baoyu-footer {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.feather-baoyu-footer span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #5b3413;
+  background: rgba(255, 253, 246, 0.9);
+  border: 2px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.feather-result-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 2px solid var(--bamboo-mid);
+  background: linear-gradient(180deg, #f3faee 0%, #fffdf8 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.feather-result-box h3 {
+  font-size: 1rem;
+  color: var(--bamboo-deep);
+}
+
+.feather-result-box p {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Daily Bill Summary Modal */
+.bill-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: #fffdf7;
+}
+
+.bill-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--border-soft);
+  margin-bottom: 14px;
+}
+
+.bill-header h2 {
+  font-size: 1.12rem;
+}
+
+.bill-header p {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.bill-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bill-stat-box {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg-cream);
+  border: 2px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bill-stat-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.bill-stat-value {
+  font-family: "Noto Sans SC", "Consolas", "Microsoft YaHei", sans-serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dark);
+}
+
+.bill-events-box {
+  padding: 12px;
+  border-radius: 9px;
+  background: #f6faef;
+  border: 2px solid var(--bamboo-light);
+  margin-bottom: 14px;
+}
+
+.bill-events-box h4 {
+  font-size: 0.84rem;
+  color: var(--bamboo-deep);
+  margin-bottom: 8px;
+}
+
+.bill-events-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.bill-events-list li {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 3px solid var(--bamboo-mid);
+}
+
+.bill-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-next-day {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+}
+
 .neighbor-card {
   background: var(--bg-card);
   border: 2px solid var(--border-wood);
@@ -1614,6 +2200,28 @@ canvas {
   color: var(--ink-muted);
   line-height: 1.45;
   text-align: left;
+}
+
+.neighbor-card.locked {
+  background: #f2f2f0;
+  border-color: #9ba0a6;
+}
+
+.neighbor-card.locked canvas {
+  background: repeating-conic-gradient(#e7e9ec 0% 25%, #f1f3f5 0% 50%) 50% / 12px 12px;
+  border-color: #b4b9bf;
+}
+
+.neighbor-card.locked h4,
+.neighbor-card.locked p {
+  color: #7c8187;
+  text-align: center;
+}
+
+.neighbor-card.locked .role-tag {
+  background: #e3e5e8;
+  border-color: #9ba0a6;
+  color: #6c7177;
 }
 
 @media (max-width: 980px) {
@@ -1752,6 +2360,15 @@ canvas {
     padding: 12px;
   }
 
+  .knead-grid-board {
+    width: 240px;
+    height: 240px;
+  }
+
+  .knead-cell {
+    font-size: 1.05rem;
+  }
+
   /* Compact 2-row mobile Action Dock */
   .action-dock {
     padding: 9px 10px;
@@ -1837,5 +2454,35 @@ canvas {
   .duo-showcase {
     justify-content: center;
     text-align: center;
+  }
+
+  .oven-prompt-badge {
+    font-size: 0.62rem;
+    padding: 2px 6px;
+    left: 2.5%;
+    top: 21%;
+  }
+
+  .cat-action-menu {
+    min-width: 132px;
+    padding: 6px;
+  }
+
+  .oven-recipe-grid,
+  .wardrobe-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wardrobe-preview-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wardrobe-preview-stage {
+    width: 100%;
+  }
+
+  .wardrobe-preview-row .wardrobe-target-bar {
+    width: 100%;
   }
 }
